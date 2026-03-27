@@ -1,0 +1,10 @@
+services:
+  api:
+    build:
+      context: .
+      target: production
+    container_name: nest-admin-api-prod
+    restart: always
+    env_file: .env.production
+    ports:
+      - "3000:3000"

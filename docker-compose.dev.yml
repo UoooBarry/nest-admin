@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:18-alpine
+    container_name: nest-admin-db-dev
+    env_file: .env.development
+    environment:
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_DATABASE}
+    ports:
+      - "${DB_PORT}:5432"
+    volumes:
+      - pgdata_dev:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+      target: development
+    container_name: nest-admin-api-dev
+    env_file: .env.development
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - DB_HOST=db
+    depends_on:
+      - db
+
+volumes:
+  pgdata_dev:
